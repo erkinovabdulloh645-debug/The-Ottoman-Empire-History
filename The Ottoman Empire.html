@@ -1,0 +1,1686 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devlet-i Aliyye-i Osmâniyye — The Sublime Ottoman State</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        imperial: {
+          crimson: '#7a0c18',
+          deep: '#4a060e',
+          bright: '#a61425',
+          velvet: '#140709',
+          obsidian: '#0d0406',
+          gold: '#d4af37',
+          goldLight: '#f3d982',
+          goldDark: '#997a1d',
+          parchment: '#f5ede0',
+          parchmentDark: '#e6d8c3',
+          ink: '#221517'
+        }
+      },
+      fontFamily: {
+        display: ['"Cinzel Decorative"', 'serif'],
+        serifTitle: ['"Cinzel"', 'serif'],
+        body: ['"Lora"', 'serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --crimson: #7a0c18;
+    --deep-crimson: #45050c;
+    --velvet: #120608;
+    --gold: #d4af37;
+    --gold-light: #f3d982;
+    --parchment: #f5ede0;
+  }
+
+  * {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--velvet);
+    color: var(--parchment);
+    font-family: 'Lora', serif;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(166, 20, 37, 0.22) 0%, transparent 45%),
+      radial-gradient(circle at 80% 75%, rgba(122, 12, 24, 0.25) 0%, transparent 50%),
+      repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.025) 0px, rgba(212, 175, 55, 0.025) 1px, transparent 1px, transparent 18px);
+  }
+
+  /* Custom Ottoman Scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #120608;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #8c111f, #d4af37);
+    border-radius: 6px;
+  }
+
+  /* Ornamental Borders & Cards */
+  .ottoman-border {
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65), inset 0 0 24px rgba(122, 12, 24, 0.28);
+  }
+
+  .ottoman-card {
+    background: linear-gradient(155deg, rgba(58, 7, 14, 0.88) 0%, rgba(22, 7, 10, 0.94) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.32);
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ottoman-card:hover {
+    border-color: rgba(243, 217, 130, 0.8);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 22px rgba(212, 175, 55, 0.16);
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(135deg, #f7e49c 0%, #d4af37 48%, #a37e1a 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .crimson-banner-bg {
+    background: linear-gradient(135deg, #8c0f1e 0%, #5c0812 55%, #38040a 100%);
+  }
+
+  /* Map Pulse Markers */
+  @keyframes pulseRing {
+    0% { transform: scale(0.85); opacity: 0.95; }
+    70% { transform: scale(1.9); opacity: 0; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+
+  .map-pulse {
+    transform-origin: center;
+    transform-box: fill-box;
+    animation: pulseRing 2.6s infinite ease-out;
+  }
+
+  .territory-path {
+    transition: fill 0.3s ease, stroke 0.3s ease, filter 0.3s ease;
+    cursor: pointer;
+  }
+  .territory-path:hover, .territory-path.active-region {
+    fill: #b8182b;
+    stroke: #f3d982;
+    stroke-width: 2;
+    filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.55));
+  }
+
+  /* Subtle Geometric Arabesque Watermark */
+  .arabesque-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='64' height='64' viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4af37' stroke-opacity='0.09' stroke-width='1'%3E%3Cpolygon points='32,2 40,24 62,32 40,40 32,62 24,40 2,32 24,24'/%3E%3Ccircle cx='32' cy='32' r='10'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .tab-active {
+    background: linear-gradient(135deg, #991122 0%, #630813 100%);
+    border-color: #f3d982 !important;
+    color: #f7e49c !important;
+    box-shadow: 0 6px 20px rgba(153, 17, 34, 0.55);
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.55s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    background: rgba(8, 2, 4, 0.86);
+    backdrop-filter: blur(8px);
+  }
+</style>
+</head>
+<body class="antialiased selection:bg-imperial-crimson selection:text-imperial-goldLight">
+
+  <!-- TOP IMPERIAL HEADER BAR -->
+  <header class="sticky top-0 z-40 border-b border-imperial-gold/30 bg-[#140507]/95 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#hero-section" class="flex items-center gap-3 group">
+        <!-- Imperial Crescent & Tuğra Medallion SVG -->
+        <div class="w-10 h-10 rounded-full crimson-banner-bg border border-imperial-gold flex items-center justify-center shadow-lg group-hover:scale-105 transition">
+          <svg viewBox="0 0 40 40" class="w-6 h-6">
+            <circle cx="20" cy="20" r="17" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <path d="M22 10 A9 9 0 1 0 22 30 A7 7 0 1 1 22 10 Z" fill="#f3d982"/>
+            <polygon points="27,16 28.3,19.2 31.8,19.4 29,21.5 29.9,24.8 27,22.9 24.1,24.8 25,21.5 22.2,19.4 25.7,19.2" fill="#f3d982"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serifTitle font-bold tracking-widest text-sm sm:text-base gold-text-gradient block leading-none">DEVLET-İ ALİYYE</span>
+          <span class="text-[11px] tracking-[0.22em] text-imperial-parchment/70 uppercase">Imperial Ottoman Archive</span>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-serifTitle tracking-wider">
+        <a href="#hero-section" class="text-imperial-parchment/80 hover:text-imperial-goldLight transition">Empire Map</a>
+        <a href="#eras-section" class="text-imperial-parchment/80 hover:text-imperial-goldLight transition">Historical Eras</a>
+        <a href="#women-section" class="text-imperial-parchment/80 hover:text-imperial-goldLight transition">Sultanate of Women</a>
+        <a href="#palaces-section" class="text-imperial-parchment/80 hover:text-imperial-goldLight transition">Imperial Palaces</a>
+        <a href="#flags-section" class="text-imperial-parchment/80 hover:text-imperial-goldLight transition">Banners & Flags</a>
+      </nav>
+
+      <!-- Creator Signature Pill -->
+      <div class="flex items-center gap-2">
+        <span class="px-3 py-1 rounded-full text-xs font-serifTitle tracking-wider bg-imperial-crimson/60 border border-imperial-gold/50 text-imperial-goldLight shadow-inner">
+           Erkinov Abdulloh
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO & INTERACTIVE OTTOMAN EMPIRE MAP SECTION                      -->
+  <!-- ===================================================================== -->
+  <section id="hero-section" class="relative min-h-[92vh] flex flex-col justify-between pt-8 pb-14 px-4 sm:px-6 lg:px-8 arabesque-pattern border-b border-imperial-gold/30">
+    <!-- Decorative Top Ornamental Divider -->
+    <div class="max-w-7xl mx-auto w-full">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-imperial-crimson/50 border border-imperial-gold/40 mb-4">
+            <span class="w-2 h-2 rounded-full bg-imperial-goldLight animate-pulse"></span>
+            <span class="text-xs font-serifTitle uppercase tracking-[0.2em] text-imperial-goldLight">1299 — 1922 &bull; Six Centuries of Sovereignty</span>
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-black tracking-wide leading-tight gold-text-gradient drop-shadow">
+            THE SUBLIME OTTOMAN STATE
+          </h1>
+          <p class="mt-3 text-base sm:text-lg text-imperial-parchment/85 max-w-2xl leading-relaxed">
+            Explore the rise, golden age, imperial harem diplomacy, grand Bosphorus palaces, and sacred banners of the empire that bridged three continents.
+          </p>
+        </div>
+
+        <!-- Author Signature Plaque & Start Reading Action -->
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <div class="px-4 py-2.5 rounded-xl bg-[#26070c] border border-imperial-gold/50 shadow-lg">
+            <div class="text-[10px] uppercase tracking-[0.25em] text-imperial-gold/80 font-serifTitle">Curated &amp; Crafted By</div>
+            <div class="font-serifTitle font-bold text-base text-imperial-goldLight tracking-wide"> Erkinov Abdulloh</div>
+          </div>
+
+          <button id="start-reading-btn" onclick="startReading()" class="group relative inline-flex items-center gap-3 px-7 py-4 rounded-xl crimson-banner-bg border-2 border-imperial-gold text-imperial-goldLight font-serifTitle font-bold tracking-widest uppercase text-sm shadow-[0_0_30px_rgba(166,20,37,0.65)] hover:shadow-[0_0_40px_rgba(212,175,55,0.65)] hover:scale-[1.03] transition-all cursor-pointer">
+            <span>Start Reading</span>
+            <svg class="w-5 h-5 group-hover:translate-y-1 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE OTTOMAN TERRITORY MAP & REGIONAL INSPECTOR -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- SVG Interactive Map Canvas (8 Columns) -->
+        <div class="lg:col-span-8 rounded-2xl ottoman-border bg-[#190609]/95 p-4 sm:p-6 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-serifTitle uppercase tracking-widest text-imperial-goldLight">Interactive Imperial Cartography (c. 1683 Peak Extent)</span>
+            </div>
+            <span class="text-xs text-imperial-parchment/65 italic">Click any province or golden beacon to inspect</span>
+          </div>
+
+          <!-- Custom Detailed Cartographic SVG of the Ottoman Empire -->
+          <div class="w-full rounded-xl bg-[#0e0406] border border-imperial-gold/25 p-2 relative">
+<img src="C:\Users\User\Desktop\Gemini_Generated_Image_496b2l496b2l496b.jpg" alt="Ottoman Map" style="position:absolute; inset:8px; width:calc(100% - 16px); height:calc(100% - 16px); object-fit:cover; opacity:0.45; border-radius:10px; pointer-events:none;"/>
+            <svg id="ottoman-map-svg" viewBox="0 0 900 470" class="w-full h-auto select-none">
+              <defs>
+                <radialGradient id="seaGrad" cx="50%" cy="50%" r="70%">
+                  <stop offset="0%" stop-color="#1f0a0e"/>
+                  <stop offset="100%" stop-color="#0b0304"/>
+                </radialGradient>
+                <linearGradient id="empireCrimson" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#9e1425"/>
+                  <stop offset="100%" stop-color="#610813"/>
+                </linearGradient>
+                <pattern id="gridLines" width="45" height="45" patternUnits="userSpaceOnUse">
+                  <path d="M 45 0 L 0 0 0 45" fill="none" stroke="rgba(212,175,55,0.07)" stroke-width="1"/>
+                </pattern>
+              </defs>
+
+              <!-- Sea Background & Lat/Long Grid -->
+              <rect width="900" height="470" fill="url(#seaGrad)"/>
+              <rect width="900" height="470" fill="url(#gridLines)"/>
+
+              <!-- Non-Ottoman Neighboring Landmasses (Muted Obsidian) -->
+              <!-- Western Europe & Italy -->
+              
+              <!-- Northern Steppes / Russia -->
+              
+              <!-- Safavid Persia -->
+              
+              <!-- Inner Arabian Desert -->
+              
+              <!-- Sahara Interior -->
+              
+
+              <!-- Sea Labels -->
+              <text x="275" y="225" fill="#d4af37" fill-opacity="0.32" font-family="Cinzel, serif" font-size="13" letter-spacing="5">MEDITERRANEAN SEA</text>
+              <text x="535" y="122" fill="#d4af37" fill-opacity="0.35" font-family="Cinzel, serif" font-size="11" letter-spacing="3">BLACK SEA</text>
+              <text x="615" y="385" fill="#d4af37" fill-opacity="0.32" font-family="Cinzel, serif" font-size="10" letter-spacing="3" transform="rotate(62 615,385)">RED SEA</text>
+
+              <!-- ========================================================= -->
+              <!-- CLICKABLE OTTOMAN TERRITORIES (PROVINCES / EYALETS)       -->
+              <!-- ========================================================= -->
+
+              <!-- 1. RUMELIA & BALKANS (Hungary, Greece, Serbia, Bulgaria) -->
+              <path id="region-balkans" class="territory-path active-region" onclick="selectRegion('balkans')"
+                d="M 275,75 L 365,65 L 445,82 L 485,135 L 445,172 L 415,212 L 385,222 L 365,180 L 320,145 L 285,112 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 2. ANATOLIA (Heartland of the Empire) -->
+              <path id="region-anatolia" class="territory-path" onclick="selectRegion('anatolia')"
+                d="M 455,152 L 540,142 L 665,145 L 690,185 L 645,215 L 555,215 L 462,205 L 448,178 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 3. CRIMEA & NORTHERN BLACK SEA -->
+              <path id="region-crimea" class="territory-path" onclick="selectRegion('crimea')"
+                d="M 465,78 L 565,75 L 635,92 L 615,118 L 545,105 L 485,115 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 4. LEVANT & MESOPOTAMIA (Syria, Palestine, Iraq) -->
+              <path id="region-levant" class="territory-path" onclick="selectRegion('levant')"
+                d="M 622,212 L 695,190 L 755,245 L 770,305 L 715,295 L 645,282 L 615,255 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 5. EGYPT (Eyalet of Misir) -->
+              <path id="region-egypt" class="territory-path" onclick="selectRegion('egypt')"
+                d="M 525,278 L 615,280 L 635,345 L 605,395 L 535,390 L 520,330 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 6. NORTH AFRICA (Tripoli, Tunis, Algiers) -->
+              <path id="region-maghreb" class="territory-path" onclick="selectRegion('maghreb')"
+                d="M 75,205 L 225,198 L 265,245 L 385,265 L 522,278 L 518,325 L 350,312 L 210,275 L 75,255 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- 7. HEJAZ & HOLY CITIES (Mecca & Medina) -->
+              <path id="region-hejaz" class="territory-path" onclick="selectRegion('hejaz')"
+                d="M 618,284 L 665,295 L 705,415 L 665,435 L 630,350 Z"
+                fill="url(#empireCrimson)" stroke="#d4af37" stroke-width="1.3"/>
+
+              <!-- ========================================================= -->
+              <!-- INTERACTIVE GOLDEN CAPITAL & PROVINCE BEACONS             -->
+              <!-- ========================================================= -->
+              <!-- Kostantiniyye (Istanbul) Imperial Capital Star -->
+              <g class="cursor-pointer" onclick="selectRegion('anatolia')">
+                <circle cx="465" cy="162" r="11" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+                <polygon points="465,152 468,159 475,159 469,164 471,171 465,166 459,171 461,164 455,159 462,159" fill="#f3d982"/>
+                <text x="422" y="144" fill="#f7e49c" font-family="Cinzel, serif" font-weight="bold" font-size="11">KOSTANTİNİYYE</text>
+              </g>
+
+              <!-- Balkans Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('balkans')">
+                <circle cx="365" cy="128" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="365" cy="128" r="4.5" fill="#f3d982"/>
+                <text x="325" y="114" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">RUMELIA &amp; BUDA</text>
+              </g>
+
+              <!-- Anatolia Heartland Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('anatolia')">
+                <circle cx="568" cy="180" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="568" cy="180" r="4.5" fill="#f3d982"/>
+                <text x="536" y="198" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">ANATOLIA</text>
+              </g>
+
+              <!-- Crimea Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('crimea')">
+                <circle cx="555" cy="91" r="7" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="555" cy="91" r="4" fill="#f3d982"/>
+                <text x="526" y="70" fill="#f5ede0" font-family="Cinzel, serif" font-size="9.5">CRIMEA</text>
+              </g>
+
+              <!-- Levant & Baghdad Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('levant')">
+                <circle cx="688" cy="245" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="688" cy="245" r="4.5" fill="#f3d982"/>
+                <text x="650" y="232" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">LEVANT &amp; IRAQ</text>
+              </g>
+
+              <!-- Egypt Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('egypt')">
+                <circle cx="572" cy="322" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="572" cy="322" r="4.5" fill="#f3d982"/>
+                <text x="548" y="344" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">EGYPT</text>
+              </g>
+
+              <!-- Maghreb Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('maghreb')">
+                <circle cx="215" cy="235" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="215" cy="235" r="4.5" fill="#f3d982"/>
+                <text x="150" y="222" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">BARBARY COAST</text>
+              </g>
+
+              <!-- Hejaz Beacon -->
+              <g class="cursor-pointer" onclick="selectRegion('hejaz')">
+                <circle cx="662" cy="355" r="8" fill="none" stroke="#f3d982" stroke-width="1.2" class="map-pulse"/>
+                <circle cx="662" cy="355" r="4.5" fill="#f3d982"/>
+                <text x="645" y="375" fill="#f5ede0" font-family="Cinzel, serif" font-size="10">HEJAZ</text>
+              </g>
+
+              <!-- Compass Rose -->
+              <g transform="translate(830, 410)">
+                <circle cx="0" cy="0" r="26" fill="#140507" stroke="#d4af37" stroke-width="1"/>
+                <polygon points="0,-22 4,-4 22,0 4,4 0,22 -4,4 -22,0 -4,-4" fill="#d4af37"/>
+                <text x="-4" y="-29" fill="#f3d982" font-family="Cinzel, serif" font-size="9">N</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Quick Region Selector Pills -->
+          <div class="mt-4 flex flex-wrap gap-2">
+            <button onclick="selectRegion('balkans')" data-region-btn="balkans" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 tab-active transition cursor-pointer">Rumelia &amp; Balkans</button>
+            <button onclick="selectRegion('anatolia')" data-region-btn="anatolia" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">Anatolia &amp; Istanbul</button>
+            <button onclick="selectRegion('levant')" data-region-btn="levant" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">Levant &amp; Mesopotamia</button>
+            <button onclick="selectRegion('egypt')" data-region-btn="egypt" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">Egypt (Misir)</button>
+            <button onclick="selectRegion('hejaz')" data-region-btn="hejaz" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">Hejaz &amp; Holy Cities</button>
+            <button onclick="selectRegion('maghreb')" data-region-btn="maghreb" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">North Africa</button>
+            <button onclick="selectRegion('crimea')" data-region-btn="crimea" class="region-pill px-3 py-1.5 rounded-lg text-xs font-serifTitle border border-imperial-gold/40 bg-[#24080c] hover:border-imperial-gold transition cursor-pointer">Crimean Khanate</button>
+          </div>
+        </div>
+
+        <!-- Territory Dossier Card (4 Columns) -->
+        <div id="region-dossier" class="lg:col-span-4 rounded-2xl ottoman-border bg-gradient-to-b from-[#33080f] to-[#140507] p-6 flex flex-col justify-between">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. CHRONOLOGICAL ERAS OF THE OTTOMAN EMPIRE (1299 - 1922)             -->
+  <!-- ===================================================================== -->
+  <section id="eras-section" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-serifTitle uppercase tracking-[0.28em] text-imperial-gold">Chronicles of the House of Osman</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">Imperial Historical Eras</h2>
+      <p class="text-imperial-parchment/80 mt-3 text-sm sm:text-base">
+        Select an era below to enter its historical archive—complete with key Sultans, decisive campaigns, governance reforms, and illustrated historical records.
+      </p>
+    </div>
+
+    <!-- Era Selector Tabs -->
+    <div id="era-tabs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 mb-8">
+      <!-- Rendered via JS -->
+    </div>
+
+    <!-- Active Era Detailed Exhibition Panel -->
+    <div id="era-content-panel" class="rounded-2xl ottoman-border bg-[#1a0609]/95 p-6 sm:p-8 fade-in-up">
+      <!-- Rendered via JS -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. THE SULTANATE OF WOMEN (KADINLAR SALTANATI)                        -->
+  <!-- ===================================================================== -->
+  <section id="women-section" class="py-16 px-4 sm:px-6 lg:px-8 border-y border-imperial-gold/30 bg-gradient-to-b from-[#1f060a] via-[#2b080e] to-[#160508] arabesque-pattern">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-serifTitle uppercase tracking-[0.28em] text-imperial-gold">1533 — 1683 &bull; Kadınlar Saltanatı</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">The Sultanate of Women</h2>
+          <p class="text-imperial-parchment/85 mt-2 max-w-2xl text-sm sm:text-base">
+            For over a century, extraordinary Haseki and Valide Sultans shaped Ottoman foreign diplomacy, imperial succession, monumental architecture, and vast charitable foundations. Select a royal figure to inspect her complete dossier.
+          </p>
+        </div>
+        <div class="text-xs font-serifTitle text-imperial-goldLight/90 px-4 py-2 rounded-lg bg-imperial-crimson/40 border border-imperial-gold/40">
+          5 Imperial Matriarchs &bull; Interactive Dossiers
+        </div>
+      </div>
+
+      <!-- Women Selector Cards Grid -->
+      <div id="women-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+        <!-- Rendered via JS -->
+      </div>
+
+      <!-- Selected Royal Woman Deep-Dive Spotlight -->
+      <div id="woman-spotlight" class="rounded-2xl ottoman-border bg-[#140406]/95 p-6 sm:p-8">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. IMPERIAL PALACES & INTERACTIVE ARCHITECTURAL MAP                   -->
+  <!-- ===================================================================== -->
+  <section id="palaces-section" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <span class="text-xs font-serifTitle uppercase tracking-[0.28em] text-imperial-gold">Seats of the Sublime Porte</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">Imperial Palaces &amp; Interactive Map</h2>
+      <p class="text-imperial-parchment/80 mt-3 text-sm sm:text-base">
+        Click any palace pin on the Bosphorus &amp; Rumelia map or select a residence below to inspect its architecture, courtyard layout, and imperial history.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Interactive Bosphorus & Istanbul Palace Map (5 Columns) -->
+      <div class="lg:col-span-5 rounded-2xl ottoman-border bg-[#190609] p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="font-serifTitle font-bold text-sm uppercase tracking-wider text-imperial-goldLight">Bosphorus &amp; Rumelia Palace Locator</h3>
+          <span class="text-[11px] text-imperial-parchment/65">Click a pin</span>
+        </div>
+
+        <div class="rounded-xl bg-[#0d0305] border border-imperial-gold/30 p-2">
+          <svg viewBox="0 0 420 380" class="w-full h-auto">
+            <!-- Water (Bosphorus, Golden Horn, Sea of Marmara) -->
+            <rect width="420" height="380" fill="#100508"/>
+            <!-- European Side Landmass -->
+            <path d="M 0,0 L 235,0 L 215,95 L 195,180 L 175,235 L 125,220 L 170,248 L 155,285 L 70,315 L 0,320 Z" fill="#2c090f" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+            <!-- Asian Side Landmass (Üsküdar / Beylerbeyi) -->
+            <path d="M 275,0 L 420,0 L 420,380 L 245,380 L 235,285 L 250,190 L 265,95 Z" fill="#26080d" stroke="#d4af37" stroke-opacity="0.45" stroke-width="1.2"/>
+
+            <!-- Waterway Labels -->
+            <text x="218" y="135" fill="#d4af37" fill-opacity="0.4" font-family="Cinzel, serif" font-size="10" transform="rotate(76 218,135)" letter-spacing="3">BOSPHORUS STRAIT</text>
+            <text x="165" y="348" fill="#d4af37" fill-opacity="0.4" font-family="Cinzel, serif" font-size="11" letter-spacing="4">SEA OF MARMARA</text>
+            <text x="96" y="218" fill="#d4af37" fill-opacity="0.45" font-family="Cinzel, serif" font-size="8" transform="rotate(22 96,218)">GOLDEN HORN</text>
+
+            <!-- Edirne Inset Box (Top Left) -->
+            <g class="cursor-pointer" onclick="selectPalace('edirne')">
+              <rect x="14" y="14" width="132" height="58" rx="8" fill="#1b0509" stroke="#d4af37" stroke-width="1.2"/>
+              <circle cx="32" cy="43" r="6" fill="#f3d982"/>
+              <text x="45" y="38" fill="#f7e49c" font-family="Cinzel, serif" font-weight="bold" font-size="10">EDIRNE PALACE</text>
+              <text x="45" y="52" fill="#f5ede0" fill-opacity="0.75" font-size="8.5">220 km NW (Thrace)</text>
+            </g>
+
+            <!-- Pin 1: Topkapi Palace -->
+            <g class="cursor-pointer" onclick="selectPalace('topkapi')">
+              <circle cx="176" cy="254" r="11" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+              <circle cx="176" cy="254" r="6.5" fill="#d4af37" stroke="#140507" stroke-width="1.5"/>
+              <text x="68" y="274" fill="#f7e49c" font-family="Cinzel, serif" font-weight="bold" font-size="10">1. TOPKAPI PALACE</text>
+            </g>
+
+            <!-- Pin 2: Dolmabahce Palace -->
+            <g class="cursor-pointer" onclick="selectPalace('dolmabahce')">
+              <circle cx="196" cy="195" r="10" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+              <circle cx="196" cy="195" r="6" fill="#d4af37" stroke="#140507" stroke-width="1.5"/>
+              <text x="72" y="192" fill="#f5ede0" font-family="Cinzel, serif" font-weight="bold" font-size="9.5">2. DOLMABAHÇE</text>
+            </g>
+
+            <!-- Pin 3: Ciragan Palace -->
+            <g class="cursor-pointer" onclick="selectPalace('ciragan')">
+              <circle cx="204" cy="164" r="10" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+              <circle cx="204" cy="164" r="6" fill="#d4af37" stroke="#140507" stroke-width="1.5"/>
+              <text x="98" y="162" fill="#f5ede0" font-family="Cinzel, serif" font-weight="bold" font-size="9.5">3. ÇIRAĞAN</text>
+            </g>
+
+            <!-- Pin 4: Yildiz Palace -->
+            <g class="cursor-pointer" onclick="selectPalace('yildiz')">
+              <circle cx="182" cy="136" r="10" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+              <circle cx="182" cy="136" r="6" fill="#d4af37" stroke="#140507" stroke-width="1.5"/>
+              <text x="86" y="132" fill="#f5ede0" font-family="Cinzel, serif" font-weight="bold" font-size="9.5">4. YILDIZ PALACE</text>
+            </g>
+
+            <!-- Pin 5: Beylerbeyi Palace (Asian Shore) -->
+            <g class="cursor-pointer" onclick="selectPalace('beylerbeyi')">
+              <circle cx="252" cy="176" r="10" fill="none" stroke="#f3d982" stroke-width="1.5" class="map-pulse"/>
+              <circle cx="252" cy="176" r="6" fill="#d4af37" stroke="#140507" stroke-width="1.5"/>
+              <text x="266" y="180" fill="#f5ede0" font-family="Cinzel, serif" font-weight="bold" font-size="9.5">5. BEYLERBEYİ</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Palace List Buttons -->
+        <div id="palace-buttons" class="mt-4 grid grid-cols-2 gap-2">
+          <!-- Rendered via JS -->
+        </div>
+      </div>
+
+      <!-- Active Palace Exhibition Showcase (7 Columns) -->
+      <div id="palace-detail-panel" class="lg:col-span-7 rounded-2xl ottoman-border bg-[#1a0609]/95 p-6 sm:p-8">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. IMPERIAL FLAGS, STANDARDS & HERALDRY GALLERY                       -->
+  <!-- ===================================================================== -->
+  <section id="flags-section" class="py-16 px-4 sm:px-6 lg:px-8 border-t border-imperial-gold/30 bg-[#140407]">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-3xl mx-auto mb-10">
+        <span class="text-xs font-serifTitle uppercase tracking-[0.28em] text-imperial-gold">Sancak-ı Şerif &amp; Imperial Standards</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold gold-text-gradient mt-2">Ottoman Flags &amp; Battle Banners</h2>
+        <p class="text-imperial-parchment/80 mt-3 text-sm sm:text-base">
+          From the early frontier Beylik banners and Barbarossa's naval standard to the crimson crescent-and-star flag codified during the Tanzimat reforms.
+        </p>
+      </div>
+
+      <div id="flags-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-imperial-gold/40 bg-[#0d0305] py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full crimson-banner-bg border border-imperial-gold flex items-center justify-center text-imperial-goldLight font-serifTitle text-xs font-bold">
+          &#9770;
+        </div>
+        <div>
+          <p class="font-serifTitle text-sm text-imperial-goldLight font-bold tracking-wider">DEVLET-İ ALİYYE-İ OSMÂNİYYE</p>
+          <p class="text-xs text-imperial-parchment/60">Digital Historical Exhibition &bull; 1299–1922</p>
+        </div>
+      </div>
+
+      <div class="px-5 py-2 rounded-full border border-imperial-gold/50 bg-imperial-crimson/40 text-imperial-goldLight font-serifTitle text-sm tracking-wider">
+        Made by Erkinov Abdulloh
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- DEEP-DIVE ARCHIVE MODAL (FOR SUB-ARTICLES & COURT INSPECTION)         -->
+  <!-- ===================================================================== -->
+  <div id="archive-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" onclick="closeModalOnBackdrop(event)">
+    <div class="max-w-2xl w-full rounded-2xl ottoman-border bg-[#1c060a] p-6 sm:p-8 relative shadow-2xl max-h-[88vh] overflow-y-auto">
+      <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-imperial-crimson border border-imperial-gold/60 text-imperial-goldLight flex items-center justify-center hover:scale-105 transition cursor-pointer" aria-label="Close modal">
+        &times;
+      </button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+<script>
+// ============================================================================
+// 1. DATA: INTERACTIVE OTTOMAN TERRITORIES
+// ============================================================================
+const REGIONS_DATA = {
+  balkans: {
+    id: 'balkans',
+    name: 'Rumelia & The Balkans',
+    ottomanTitle: 'Eyalet-i Rumeli & Budin',
+    period: '1354 – 1913',
+    capital: 'Edirne (Adrianople) & Sofia',
+    flagType: 'crimson-crescent',
+    summary: 'Crossing the Dardanelles at Gallipoli in 1354, the Ottomans made Rumelia the European backbone of the empire. Edirne served as the imperial capital prior to 1453, and Ottoman rule extended northward to Buda and the gates of Vienna.',
+    highlights: [
+      'Battle of Kosovo (1389) & Nicopolis (1396) secured Balkan supremacy',
+      'Mostar Bridge (Stari Most) & Sarajevo stone bazaars flourished under Ottoman vakıf endowments',
+      'Home to the Janissary recruitment system and elite Rumelian cavalry'
+    ]
+  },
+  anatolia: {
+    id: 'anatolia',
+    name: 'Anatolia & Kostantiniyye',
+    ottomanTitle: 'Anadolu Eyaleti & Dersaadet',
+    period: '1299 – 1922',
+    capital: 'Söğüt, Bursa, then Istanbul (1453)',
+    flagType: 'triple-crescent',
+    summary: 'The cradle of the House of Osman. Beginning as a frontier principality in Bithynia under Osman I, Anatolia united the Turkic beyliks and anchored the imperial capital of Constantinople after Sultan Mehmed II’s conquest in 1453.',
+    highlights: [
+      'Bursa: First major capital and silk trade terminus of the early Sultanate',
+      '1453 Conquest of Constantinople transformed the state into a universal empire',
+      'Heartland of Ottoman architecture, Iznik ceramics, and imperial craftsmanship'
+    ]
+  },
+  levant: {
+    id: 'levant',
+    name: 'Levant & Mesopotamia',
+    ottomanTitle: 'Şam, Halep & Bağdat Eyaletleri',
+    period: '1516 – 1918',
+    capital: 'Damascus, Aleppo & Baghdad',
+    flagType: 'crimson-crescent',
+    summary: 'Conquered by Sultan Selim I at Marj Dabiq (1516) and expanded to Baghdad by Suleiman the Magnificent (1534), these provinces linked Mediterranean commerce with Persian Gulf and Silk Road caravan routes.',
+    highlights: [
+      'Damascus served as the grand gathering point for the annual Surre Hajj caravan',
+      'Aleppo became one of the wealthiest mercantile hubs in the early modern world',
+      'Restoration of shrines and aqueducts in Jerusalem, Damascus, and Baghdad'
+    ]
+  },
+  egypt: {
+    id: 'egypt',
+    name: 'Egypt (Eyalet of Mısır)',
+    ottomanTitle: 'Eyalet-i Mısır',
+    period: '1517 – 1914',
+    capital: 'Cairo (Kahire)',
+    flagType: 'triple-crescent',
+    summary: 'Following the defeat of the Mamluk Sultanate at Ridaniya in 1517, Egypt became the granary and financial powerhouse of the Ottoman Empire, supplying grain to Istanbul and funding the upkeep of the Two Holy Sanctuaries.',
+    highlights: [
+      'Transfer of the Caliphate mantle and Sacred Relics to Istanbul in 1517',
+      'Nile agricultural surplus fed the imperial capital for three centuries',
+      'Red Sea naval expeditions launched from Suez against Portuguese fleets'
+    ]
+  },
+  hejaz: {
+    id: 'hejaz',
+    name: 'Hejaz & The Two Holy Cities',
+    ottomanTitle: 'Haremeyn-i Şerifeyn',
+    period: '1517 – 1916',
+    capital: 'Mecca & Medina',
+    flagType: 'green-caliphate',
+    summary: 'In 1517, the Sharif of Mecca presented the keys of the Kaaba to Selim I. Thereafter, Ottoman Sultans bore the prestigious title "Khadim al-Haramayn" (Servant of the Two Holy Sanctuaries).',
+    highlights: [
+      'Massive annual imperial stipends (Surre-i Hümayun) sent from Topkapı Palace',
+      'Mimar Sinan and Ottoman architects renovated the Masjid al-Haram colonnades',
+      'Hejaz Railway constructed under Abdulhamid II to connect Damascus to Medina'
+    ]
+  },
+  maghreb: {
+    id: 'maghreb',
+    name: 'North Africa (Barbary Regencies)',
+    ottomanTitle: 'Cezayir-i Garp, Tunus & Trablusgarp',
+    period: '1519 – 1912',
+    capital: 'Algiers, Tunis & Tripoli',
+    flagType: 'naval-barbarossa',
+    summary: 'Brought into the empire by the legendary brothers Oruç and Hayreddin Barbarossa, the North African regencies turned the Western Mediterranean into an Ottoman maritime frontier.',
+    highlights: [
+      'Hayreddin Barbarossa appointed Kapudan Pasha (Grand Admiral) by Suleiman I',
+      'Victory at the Battle of Preveza (1538) secured Ottoman naval dominance',
+      'Autonomous corsair fleets projected Ottoman power into the Atlantic Ocean'
+    ]
+  },
+  crimea: {
+    id: 'crimea',
+    name: 'Crimean Khanate & Black Sea',
+    ottomanTitle: 'Kırım Hanlığı & Kefe Eyaleti',
+    period: '1475 – 1774',
+    capital: 'Bakhchysarai & Kefe (Feodosia)',
+    flagType: 'crimson-crescent',
+    summary: 'Under the Giray Dynasty, the Crimean Khanate became a vital autonomous ally and vassal in 1475, turning the Black Sea into an internal Ottoman lake for three hundred years.',
+    highlights: [
+      'Kefe served as the premier northern port for Istanbul’s grain, timber, and fur trade',
+      'Crimean Tatar cavalry rode alongside Imperial armies in Central European campaigns',
+      'Bakhchysarai Palace mirrored Ottoman court aesthetics on the Crimean peninsula'
+    ]
+  }
+};
+
+// ============================================================================
+// 2. DATA: CHRONOLOGICAL ERAS OF THE OTTOMAN EMPIRE
+// ============================================================================
+const ERAS_DATA = [
+  {
+    id: 'rise',
+    numeral: 'I',
+    years: '1299 – 1453',
+    title: 'Rise & Frontier Beylik',
+    subtitle: 'From Anatolian Principality to Conquerors of Constantinople',
+    bannerColor: '#8c1120',
+    overview: 'Founded around 1299 by Osman I in northwestern Anatolia, the nascent Ottoman beylik expanded rapidly along the Byzantine borderlands. Through disciplined ghazi warriors, the Devşirme administrative corps, and early gunpowder artillery, the Ottomans crossed into Europe and culminated their rise when 21-year-old Sultan Mehmed II conquered Constantinople on May 29, 1453.',
+    keySultans: ['Osman I (Founder)', 'Orhan Ghazi', 'Murad I', 'Bayezid I (Yıldırım)', 'Mehmed II (The Conqueror)'],
+    visualScene: 'constantinople',
+    milestones: [
+      {
+        year: '1299',
+        title: 'Founding of the Beylik in Söğüt',
+        detail: 'Osman I declares sovereignty on the Byzantine frontier, establishing the House of Osman (Âl-i Osmân) and laying the moral and legal foundations of the state.'
+      },
+      {
+        year: '1326',
+        title: 'Conquest of Bursa & First Mint',
+        detail: 'Orhan Ghazi captures Bursa, making it the first imperial capital, minting the first silver Akçe coins, and organizing a standing army.'
+      },
+      {
+        year: '1389',
+        title: 'Battle of Kosovo',
+        detail: 'Murad I defeats a Balkan coalition, cementing Ottoman hegemony across Southeastern Europe while sacrificing his life on the battlefield.'
+      },
+      {
+        year: '1453',
+        title: 'Fall of Constantinople',
+        detail: 'Using massive bronze bombards cast by Orban and transporting ships overland into the Golden Horn, Mehmed II captures Constantinople, ending the Byzantine Empire.'
+      }
+    ]
+  },
+  {
+    id: 'classical',
+    numeral: 'II',
+    years: '1453 – 1566',
+    title: 'Classical Age & Pax Ottomana',
+    subtitle: 'Tri-Continental Superpower & The Golden Age of Suleiman',
+    bannerColor: '#9e1324',
+    overview: 'During the Classical Age, the Ottoman Empire reached the zenith of military, economic, and artistic power. Sultan Selim I doubled the empire’s territory by incorporating Syria, Egypt, and the Hejaz (1516–1517). His son, Suleiman the Magnificent (Kanuni), codified imperial law, conquered Belgrade, Rhodes, and Hungary, while Chief Architect Mimar Sinan crowned the skyline with timeless domes.',
+    keySultans: ['Bayezid II', 'Selim I (The Grim)', 'Suleiman I (The Magnificent)'],
+    visualScene: 'suleymaniye',
+    milestones: [
+      {
+        year: '1517',
+        title: 'Protector of the Two Holy Cities',
+        detail: 'Selim I defeats the Mamluks in Egypt, integrating Cairo, Damascus, Mecca, and Medina into the empire and assuming the mantle of Caliph.'
+      },
+      {
+        year: '1526',
+        title: 'Battle of Mohács',
+        detail: 'Suleiman the Magnificent decisively defeats the Kingdom of Hungary in under two hours, bringing Central Europe into the Ottoman sphere.'
+      },
+      {
+        year: '1538',
+        title: 'Naval Victory at Preveza',
+        detail: 'Grand Admiral Hayreddin Barbarossa crushes the Holy League fleet, establishing undisputed Ottoman supremacy across the Mediterranean.'
+      },
+      {
+        year: '1557',
+        title: 'Completion of Süleymaniye Mosque',
+        detail: 'Chief Imperial Architect Mimar Sinan completes the Süleymaniye Complex in Istanbul—a masterpiece of acoustic engineering and classical Ottoman aesthetics.'
+      }
+    ]
+  },
+  {
+    id: 'women',
+    numeral: 'III',
+    years: '1533 – 1683',
+    title: 'Sultanate of Women',
+    subtitle: 'Imperial Harem Diplomacy & Sovereign Matriarchs',
+    bannerColor: '#7a0c18',
+    overview: 'Beginning with Hürrem Sultan’s unprecedented marriage to Suleiman the Magnificent and relocation of the Imperial Harem into Topkapı Palace, royal consorts (Haseki) and Queen Mothers (Valide Sultan) wielded decisive authority. Through regencies, international correspondence with European monarchs, and monumental pious endowments (waqfs), they preserved dynastic stability through turbulent decades.',
+    keySultans: ['Selim II', 'Murad III', 'Ahmed I', 'Murad IV', 'Mehmed IV'],
+    visualScene: 'harem',
+    milestones: [
+      {
+        year: '1533',
+        title: 'Creation of the Title Haseki Sultan',
+        detail: 'Suleiman breaks centuries of tradition by legally marrying Hürrem Sultan and creating the exalted rank of Haseki Sultan.'
+      },
+      {
+        year: '1593',
+        title: 'Anglo-Ottoman Royal Correspondence',
+        detail: 'Safiye Sultan exchanges diplomatic gifts and letters directly with Queen Elizabeth I of England to forge anti-Habsburg trade alliances.'
+      },
+      {
+        year: '1623',
+        title: 'Regency of Kösem Sultan',
+        detail: 'Kösem Sultan becomes official Regent (Naib-i Saltanat) for her young son Murad IV, chairing state councils from behind a latticed screen.'
+      },
+      {
+        year: '1665',
+        title: 'Completion of Yeni Cami & Spice Bazaar',
+        detail: 'Turhan Hatice Sultan completes the monumental New Mosque in Eminönü and entrusts grand vizieral authority to Köprülü Mehmed Pasha.'
+      }
+    ]
+  },
+  {
+    id: 'tulip',
+    numeral: 'IV',
+    years: '1683 – 1827',
+    title: 'Stagnation & Tulip Era',
+    subtitle: 'Treaty of Karlowitz, Cultural Refinement & Early Modernization',
+    bannerColor: '#690915',
+    overview: 'Following the failed second Siege of Vienna (1683) and the Treaty of Karlowitz (1699), the empire shifted from territorial expansion to diplomatic balance and cultural introspection. Under Sultan Ahmed III and Grand Vizier Nevşehirli Damat İbrahim Pasha, the Tulip Era (Lale Devri, 1718–1730) witnessed a flourishing of baroque-influenced fountains, poetry, garden festivals, and the first Ottoman printing press.',
+    keySultans: ['Mustafa II', 'Ahmed III', 'Selim III', 'Mahmud II'],
+    visualScene: 'tulip',
+    milestones: [
+      {
+        year: '1699',
+        title: 'Treaty of Karlowitz',
+        detail: 'Marks the first major negotiated territorial cession in Ottoman history, prompting a new era of professional Ottoman diplomacy.'
+      },
+      {
+        year: '1727',
+        title: 'İbrahim Müteferrika Printing Press',
+        detail: 'During the Tulip Era, the first Ottoman Turkish movable-type printing press is established in Istanbul, publishing maps, histories, and dictionaries.'
+      },
+      {
+        year: '1793',
+        title: 'Nizam-ı Cedid (New Order) Reforms',
+        detail: 'Sultan Selim III initiates European-style military academies, engineering schools, and permanent embassies in London, Paris, Vienna, and Berlin.'
+      },
+      {
+        year: '1826',
+        title: 'The Auspicious Incident (Vaka-i Hayriye)',
+        detail: 'Sultan Mahmud II disbands the centuries-old Janissary corps, clearing the path for a modernized imperial army and cabinet ministries.'
+      }
+    ]
+  },
+  {
+    id: 'tanzimat',
+    numeral: 'V',
+    years: '1828 – 1922',
+    title: 'Tanzimat, Reform & Dissolution',
+    subtitle: 'Constitutionalism, Modern Infrastructure & End of the Sultanate',
+    bannerColor: '#52060f',
+    overview: 'In the nineteenth century, the Tanzimat (Reorganization) edicts modernized Ottoman law, education, railways, and citizenship. Sultan Abdulhamid II expanded telegraph networks and the Hejaz Railway while navigating intense European imperial rivalries. Following the Young Turk Revolution (1908), the Balkan Wars, and World War I—highlighted by the heroic defense of Gallipoli—the six-century Ottoman Sultanate was formally abolished on November 1, 1922.',
+    keySultans: ['Abdülmecid I', 'Abdülaziz', 'Abdulhamid II', 'Mehmed V Reşad', 'Mehmed VI Vahdeddin'],
+    visualScene: 'dolmabahce',
+    milestones: [
+      {
+        year: '1839',
+        title: 'Imperial Edict of Gülhane (Tanzimat)',
+        detail: 'Proclaimed in Gülhane Park, guaranteeing legal equality, tax reform, and security of life and property for all Ottoman subjects.'
+      },
+      {
+        year: '1876',
+        title: 'First Ottoman Constitution (Kanun-ı Esasi)',
+        detail: 'Promulgated by Abdulhamid II, establishing a bicameral Ottoman Parliament representing all provinces and communities.'
+      },
+      {
+        year: '1915',
+        title: 'Victory at Çanakkale (Gallipoli)',
+        detail: 'Ottoman forces successfully repel Allied naval and amphibious invasions at the Dardanelles in one of WWI’s most decisive campaigns.'
+      },
+      {
+        year: '1922',
+        title: 'Abolition of the Ottoman Sultanate',
+        detail: 'On November 1, 1922, the Grand National Assembly abolishes the Sultanate, bringing 623 years of Ottoman dynastic rule to a close.'
+      }
+    ]
+  }
+];
+
+// ============================================================================
+// 3. DATA: THE SULTANATE OF WOMEN PROFILES
+// ============================================================================
+const WOMEN_DATA = [
+  {
+    id: 'hurrem',
+    name: 'Hürrem Sultan',
+    epithet: 'Roxelana &bull; The Joyful One',
+    years: 'c. 1502 – 1558',
+    rank: 'First Haseki Sultan',
+    consortTo: 'Suleiman the Magnificent',
+    monogram: 'H.S.',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLFApC2Z_hBOJJKANaNWI1eN-3NEcH0DOZ5k1Kg5itAw&s',
+    quote: '“My Sultan, my Emperor, my solace in both worlds—without you, the throne of the universe holds no light.”',
+    biography: 'Hürrem Sultan revolutionized the Ottoman imperial institution. Breaking a two-century precedent, Sultan Suleiman freed and legally married her, elevating her to the newly created rank of Haseki Sultan. She moved the Imperial Harem from the Old Palace directly into Topkapı Palace, acting as Suleiman’s trusted political confidante during his long military campaigns.',
+    achievements: [
+      'Conducted high-level diplomatic correspondence with King Sigismund II Augustus of Poland-Lithuania',
+      'Endowed the Haseki Sultan Complex in Istanbul (mosque, madrasa, hospital, and soup kitchen)',
+      'Established major charitable soup kitchens (imarets) in Jerusalem, Mecca, Medina, and Edirne'
+    ],
+    monument: 'Haseki Sultan Complex (Istanbul, 1538)'
+  },
+  {
+    id: 'nurbanu',
+    name: 'Nurbanu Sultan',
+    epithet: 'Afife &bull; Light-Giving Queen',
+    years: 'c. 1525 – 1583',
+    rank: 'Haseki & Valide Sultan',
+    consortTo: 'Selim II &bull; Mother of Murad III',
+    monogram: 'N.S.',
+image: 'data:image/jpeg;base64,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' ,
+    quote: '“Peace between the Serenissima of Venice and the Sublime Porte preserves the prosperity of the seas.”',
+    biography: 'Born of Venetian noble lineage (Cecilia Venier-Baffo), Nurbanu Sultan became the beloved wife of Sultan Selim II and subsequently the first woman to rule as an institutionalized Valide Sultan during the reign of her son, Murad III. She co-governed alongside Grand Vizier Sokollu Mehmed Pasha, maintaining a pro-Venetian Mediterranean policy.',
+    achievements: [
+      'Maintained direct diplomatic correspondence with Catherine de’ Medici, Queen Mother of France',
+      'Prevented military conflict between the Ottoman Empire and the Republic of Venice',
+      'Commissioned Mimar Sinan to build the grand Atik Valide Mosque Complex in Üsküdar'
+    ],
+    monument: 'Atik Valide Mosque Complex (Üsküdar, 1583)'
+  },
+  {
+    id: 'safiye',
+    name: 'Safiye Sultan',
+    epithet: 'The Pure & Sovereign',
+    years: 'c. 1550 – 1619',
+    rank: 'Haseki & Valide Sultan',
+    consortTo: 'Murad III &bull; Mother of Mehmed III',
+    monogram: 'S.S.',
+image: 'data:image/jpeg;base64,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',
+    quote: '“As sisters in majesty, our realms shall keep the friendship of commerce and mutual honor.”',
+    biography: 'As chief consort to Murad III and Valide Sultan to Mehmed III, Safiye Sultan commanded immense authority over foreign policy and imperial appointments. Renowned across European courts, she famously corresponded with Queen Elizabeth I of England, exchanging royal portraits, jewelled garments, and an ornate English carriage.',
+    achievements: [
+      'Forged Anglo-Ottoman diplomatic and trade ties directly with Queen Elizabeth I',
+      'Accompanied and advised state affairs during Mehmed III’s Hungarian campaign in 1596',
+      'Initiated construction of the iconic Yeni Cami (New Mosque) at Eminönü on the Golden Horn'
+    ],
+    monument: 'Foundation of Yeni Cami (Eminönü, 1597)'
+  },
+  {
+    id: 'kosem',
+    name: 'Kösem Sultan',
+    epithet: 'Mahpeyker &bull; Moon-Shaped Regent',
+    years: 'c. 1589 – 1651',
+    rank: 'Valide Sultan & Twice Naib-i Saltanat (Regent)',
+    consortTo: 'Ahmed I &bull; Mother of Murad IV & Ibrahim',
+    monogram: 'K.S.',
+image: 'data:image/jpeg;base64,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',
+    quote: '“The House of Osman shall endure through every storm, guarded by wisdom and steadfast devotion.”',
+    biography: 'Widely regarded as the most powerful woman in Ottoman history, Kösem Sultan exercised supreme executive authority for nearly three decades. She served twice as official Regent of the Empire (Naib-i Saltanat)—first during the minority of her son Murad IV (1623–1632) and later for her grandson Mehmed IV—conducting Imperial Council meetings and personally negotiating treaties. For me the BEST WOMAN from the history.',
+    achievements: [
+      'First woman in Ottoman history to be officially invested as sole Regent (Naib-i Saltanat)',
+      'Built the Çinili Mosque in Üsküdar and Büyük Valide Han, Istanbul’s largest commercial caravanserai',
+      'Famed for emancipating her attendants after three years with generous dowries and rescuing debtors from prison'
+    ],
+    monument: 'Çinili Mosque & Büyük Valide Han (Istanbul)'
+  },
+  {
+    id: 'turhan',
+    name: 'Turhan Hatice Sultan',
+    epithet: 'Architect of the Köprülü Revival',
+    years: 'c. 1627 – 1683',
+    rank: 'Valide Sultan & Regent',
+    consortTo: 'Sultan Ibrahim &bull; Mother of Mehmed IV',
+    monogram: 'T.S.',
+image: 'data:image/jpeg;base64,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',
+    quote: '“True sovereignty lies in entrusting the sword of state to capable hands and building sanctuaries for the people.”',
+    biography: 'Ascending as Valide Sultan and Regent to young Sultan Mehmed IV in 1651, Turhan Hatice Sultan navigated the empire through the Cretan War and Venetian blockade of the Dardanelles. In a masterstroke of statesmanship in 1656, she transferred executive administrative power to Grand Vizier Köprülü Mehmed Pasha, inaugurating the celebrated Köprülü Era of imperial renewal.',
+    achievements: [
+      'Completed the Yeni Cami (New Mosque) complex and built the Egyptian Spice Bazaar (Mısır Çarşısı)',
+      'Constructed the twin fortresses of Seddülbahir and Kumkale to defend the Dardanelles strait',
+      'Initiated the Köprülü Era reforms that restored Ottoman fiscal stability and military discipline'
+    ],
+    monument: 'Yeni Cami & Mısır Çarşısı (Spice Bazaar, 1665)'
+  }
+];
+
+// ============================================================================
+// 4. DATA: IMPERIAL PALACES & ARCHITECTURAL DETAILS
+// ============================================================================
+const PALACES_DATA = [
+  {
+    id: 'topkapi',
+    name: 'Topkapı Palace',
+image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa3Ai1Rllim6PJJ4g7uShh0dbUWgNwQFeeQHnh1FSUmw&s=10',
+    ottomanName: 'Topkapı Sarayı (Saray-ı Cedid)',
+    years: 'Built 1459 – 1478 (Main Seat for ~380 Years)',
+    location: 'Sarayburnu Promontory, Istanbul',
+    architect: 'Sultan Mehmed II & Mimar Sinan (additions)',
+    description: 'Perched on the historic peninsula overlooking the confluence of the Bosphorus, Golden Horn, and Sea of Marmara, Topkapı Palace served as the administrative heart, royal residence, and imperial academy of the Ottoman Empire from 1465 until 1856.',
+    features: [
+      'Four successive courtyards progressing from public state administration to private imperial quarters',
+      'Imperial Council Hall (Divan-ı Hümayun) topped by the Tower of Justice',
+      'Chamber of the Sacred Relics housing the Mantle and Standard of the Prophet',
+      'The Imperial Harem with over 300 rooms, Iznik tilework, and the Twin Kiosks'
+    ],
+    courtyards: [
+      { name: '1st Courtyard (Alay Meydanı)', info: 'Public outer court containing Hagia Irene, the Imperial Mint, and the Imperial Gate (Bâb-ı Hümâyun).' },
+      { name: '2nd Courtyard (Divan Meydanı)', info: 'Heart of governance: the Imperial Council (Divan), Outer Treasury, and Palace Kitchens.' },
+      { name: '3rd Courtyard (Enderun)', info: 'Inner Sanctum: Audience Chamber (Arz Odası), Enderun Palace School, and Sacred Relics.' },
+      { name: '4th Courtyard (Sofa-i Hümâyun)', info: 'Private imperial gardens featuring the Baghdad Kiosk, Revan Kiosk, and Golden Horn terraces.' }
+    ]
+  },
+  {
+    id: 'dolmabahce',
+    name: 'Dolmabahçe Palace',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtyBokjY-Te5kSA4YdDevf15QfyzxbMQ3A3EHs2RGk4g&s=10',
+    ottomanName: 'Dolmabahçe Sarayı',
+    years: 'Built 1843 – 1856',
+    location: 'Beşiktaş Waterfront, European Bosphorus',
+    architect: 'Garabet & Nigoğayos Balyan (Sultan Abdülmecid I)',
+    description: 'Stretching 600 meters along the European shore of the Bosphorus, Dolmabahçe Palace replaced Topkapı as the primary imperial residence in 1856. Blending Ottoman spatial hierarchy with Baroque, Rococo, and Neoclassical splendor, it symbolizes the Tanzimat era’s modernization.',
+    features: [
+      '285 rooms, 46 halls, and a monumental 600-meter marble Bosphorus facade',
+      'Muayede (Ceremonial) Hall featuring a 4.5-ton Bohemian crystal chandelier',
+      'Famous Baccarat Crystal Staircase illuminated by a soaring glass skylight',
+      'Ceremonial Imperial Gates adorned with intricate gilded ironwork and Sultan Abdülmecid’s Tuğra'
+    ],
+    courtyards: [
+      { name: 'Selamlık (State Wing)', info: 'Grand Reception Halls, Red Room, and Ambassadorial Chambers facing the Bosphorus.' },
+      { name: 'Muayede Ceremonial Hall', info: '36-meter-high domed throne hall used for Eid bayram receptions and foreign dignitary audiences.' },
+      { name: 'Harem-i Hümayun Wing', info: 'Private family apartments with dedicated Blue Hall and Pink Hall reception salons.' }
+    ]
+  },
+  {
+    id: 'yildiz',
+    name: 'Yıldız Palace',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-zANGOrP9xi7wMKowM-Hpnu3m2_hiU0uQnAlGb5uWxQ&s=10',
+    ottomanName: 'Yıldız Sarayı (Star Palace)',
+    years: 'Expanded 1877 – 1909',
+    location: 'Beşiktaş Hills, Istanbul',
+    architect: 'Sarkis Balyan & Raimondo D’Aronco (Abdulhamid II)',
+    description: 'Set amidst lush forested hills overlooking the Bosphorus, Yıldız Palace became the fourth and final seat of Ottoman government under Sultan Abdulhamid II. Unlike monolithic European palaces, Yıldız was conceived as a tranquil Ottoman pavilion complex surrounded by imperial workshops and botanical gardens.',
+    features: [
+      'Şale Kiosk: Lavish wooden chalet pavilion built to host German Emperor Wilhelm II',
+      'Yıldız Imperial Porcelain Factory producing hand-painted Ottoman court porcelain',
+      'Private Imperial Theatre, Library of rare manuscripts, and Carpentry Workshop',
+      'Hamidiye Mosque and Clock Tower standing at the palace entrance'
+    ],
+    courtyards: [
+      { name: 'Büyük Mabeyn Pavilion', info: 'Official state reception building where foreign ambassadors and viziers met the Sultan.' },
+      { name: 'Şale Kiosk', info: 'Three-stage royal guesthouse renowned for its mother-of-pearl inlay and single-piece Hereke carpet.' },
+      { name: 'Outer Woods (Yıldız Park)', info: 'Expansive botanical reserve with Malta and Çadır pavilions overlooking the strait.' }
+    ]
+  },
+  {
+    id: 'beylerbeyi',
+    name: 'Beylerbeyi Palace',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1tonBB_8xkBpefKH-cI2LtU3XhHcaYDZusaUjt7ruCQ&s=10',
+    ottomanName: 'Beylerbeyi Sarayı',
+    years: 'Built 1861 – 1865',
+    location: 'Üsküdar, Asian Bosphorus Shore',
+    architect: 'Sarkis Balyan (Sultan Abdülaziz)',
+    description: 'Commissioned by Sultan Abdülaziz on the Asian shore of the Bosphorus, Beylerbeyi Palace served as the imperial summer residence and prestigious guesthouse for visiting heads of state, including Empress Eugénie of France and Emperor Franz Joseph of Austria-Hungary.',
+    features: [
+      'Central Marble Pool Hall cooled by natural Bosphorus sea breezes',
+      'Nautical ceiling frescoes reflecting Sultan Abdülaziz’s passion for the Ottoman Navy',
+      'Twin seaside marble pavilions (Deniz Köşkleri) for Selamlık and Harem landings',
+      'Terraced magnolia gardens with bronze animal sculptures'
+    ],
+    courtyards: [
+      { name: 'Marble Pool Salon', info: 'Iconic lower hall centered around a large carved marble fountain pool.' },
+      { name: 'Sea Pavilions', info: 'Ornate octagonal Bosphorus landing kiosks where imperial caiques docked.' }
+    ]
+  },
+  {
+    id: 'ciragan',
+    name: 'Çırağan Palace',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_4NwDZ6nNDwVDLl3ReiFcnoPByTBTsCNjMjIsNj2y_g&s=10',
+    ottomanName: 'Çırağan Sarayı',
+    years: 'Built 1863 – 1871',
+    location: 'Beşiktaş–Ortaköy Shore, Istanbul',
+    architect: 'Nigoğayos & Sarkis Balyan (Sultan Abdülaziz)',
+    description: 'Named after the "Çırağan" (torchlight) tulip festivals held in its waterfront gardens during the 18th century, this luminous marble palace was built by Sultan Abdülaziz with intricate Orientalist and Moorish-inspired stonework, connected to Yıldız Palace by a marble bridge.',
+    features: [
+      'Polychrome marble facades carved by master stonecutters from across the empire',
+      'Priceless mother-of-pearl inlaid doors gifted by Sultan Abdulhamid II to Kaiser Wilhelm II',
+      'Served as the seat of the Ottoman Parliament (Meclis-i Mebusan) in 1909–1910'
+    ],
+    courtyards: [
+      { name: 'Bosphorus Marble Facade', info: 'Continuous waterfront colonnade reflecting golden light across the strait.' },
+      { name: 'Marble Bridge to Yıldız', info: 'Elevated enclosed bridge linking Çırağan directly to the hillside Yıldız gardens.' }
+    ]
+  },
+  {
+    id: 'edirne',
+    name: 'Edirne Palace',
+image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmtzoMK5GBGevxbctnl-zzOeAH8FU13IGYfQRByI38ww&s=10',
+    ottomanName: 'Saray-ı Cedid-i Amire',
+    years: 'Built 1450 – 1475',
+    location: 'Tunca Riverbank, Edirne (Thrace)',
+    architect: 'Murad II & Mehmed the Conqueror',
+    description: 'Before Topkapı Palace was constructed in Istanbul, Edirne Palace served as the second imperial capital residence in Rumelia. Spread across verdant meadows along the Tunca River, it remained a favorite royal hunting and campaign staging palace for Sultans up to the 18th century.',
+    features: [
+      'Cihannüma Kasrı: Seven-story panoramic tower offering views across Thrace',
+      'Adalet Kasrı (Tower of Justice): Stone tower where imperial decrees and laws were drafted',
+      'Babüssaade (Gate of Felicity) & Kum Kasrı Bathhouse'
+    ],
+    courtyards: [
+      { name: 'Cihannüma Tower', info: 'Signature multi-tiered pavilion symbolizing the Sultan’s gaze over the world.' },
+      { name: 'Adalet Kasrı', info: 'Preserved stone tower beside the Tunca River bridge.' }
+    ]
+  }
+];
+
+// ============================================================================
+// 5. DATA: IMPERIAL OTTOMAN FLAGS & STANDARDS
+// ============================================================================
+const FLAGS_DATA = [
+  {
+    id: 'tanzimat-1844',
+    title: 'Imperial Ottoman Flag (1844–1922)',
+    ottomanName: 'Ay-Yıldızlı Al Sancak',
+    era: 'Tanzimat to Late Empire',
+    description: 'Codified during Sultan Abdülmecid I’s 1844 Tanzimat reforms, the crimson banner bearing the white crescent and five-pointed star became the official national and imperial flag of the Ottoman State.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#a81020"/>
+        <circle cx="115" cy="100" r="46" fill="#ffffff"/>
+        <circle cx="127" cy="100" r="37" fill="#a81020"/>
+        <polygon points="168,100 185,105.5 174.5,91 174.5,109 185,94.5" fill="#ffffff" transform="rotate(-18 176 100)"/>
+        <polygon points="175,80 180,94 195,94 183,103 187,117 175,108 163,117 167,103 155,94 170,94" fill="#ffffff"/>
+      </svg>`
+  },
+  {
+    id: 'triple-crescent',
+    title: 'Three-Crescent Imperial Standard',
+    ottomanName: 'Üç Hilalli Sancak',
+    era: 'Classical Age (15th–18th Century)',
+    description: 'Representing Ottoman sovereignty over the three continents of the Old World—Europe, Asia, and Africa—the Üç Hilal crimson banner was flown by imperial armies and provincial governors.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#8f0d1b"/>
+        <rect x="8" y="8" width="284" height="184" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <!-- Top Crescent -->
+        <circle cx="120" cy="65" r="24" fill="#f3d982"/>
+        <circle cx="127" cy="65" r="19" fill="#8f0d1b"/>
+        <!-- Bottom Crescent -->
+        <circle cx="120" cy="135" r="24" fill="#f3d982"/>
+        <circle cx="127" cy="135" r="19" fill="#8f0d1b"/>
+        <!-- Right Forward Crescent -->
+        <circle cx="185" cy="100" r="26" fill="#f3d982"/>
+        <circle cx="193" cy="100" r="20" fill="#8f0d1b"/>
+      </svg>`
+  },
+  {
+    id: 'eight-star',
+    title: 'Eight-Pointed Star Banner (1793–1844)',
+    ottomanName: 'Nizam-ı Cedid Sancağı',
+    era: 'Selim III & Mahmud II Reforms',
+    description: 'Introduced under Sultan Selim III’s Nizam-ı Cedid reforms in 1793, this crimson standard paired the crescent with an eight-pointed star (Rub el Hizb) before transitioning to the five-pointed star in 1844.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#9c0f1e"/>
+        <circle cx="115" cy="100" r="45" fill="#ffffff"/>
+        <circle cx="127" cy="100" r="36" fill="#9c0f1e"/>
+        <g transform="translate(178,100)">
+          <rect x="-15" y="-15" width="30" height="30" fill="#ffffff"/>
+          <rect x="-15" y="-15" width="30" height="30" fill="#ffffff" transform="rotate(45)"/>
+        </g>
+      </svg>`
+  },
+  {
+    id: 'barbarossa',
+    title: 'Naval Banner of Hayreddin Barbarossa',
+    ottomanName: 'Kapudan-ı Derya Sancağı',
+    era: '16th Century Mediterranean Supremacy',
+    description: 'Flown aboard the flagship of Grand Admiral Hayreddin Barbarossa at the Battle of Preveza (1538), featuring the Zulfiqar double-bladed sword, the Hand of Fatima, and four crescents.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#144d29"/>
+        <rect x="8" y="8" width="284" height="184" fill="none" stroke="#f3d982" stroke-width="2"/>
+        <!-- Zulfiqar Sword -->
+        <path d="M 65,100 L 185,100 L 235,82 L 205,100 L 235,118 L 185,100" fill="#ffffff"/>
+        <rect x="82" y="82" width="6" height="36" fill="#f3d982"/>
+        <!-- Corner Crescents -->
+        <circle cx="42" cy="40" r="12" fill="#f3d982"/><circle cx="46" cy="40" r="9" fill="#144d29"/>
+        <circle cx="255" cy="40" r="12" fill="#f3d982"/><circle cx="259" cy="40" r="9" fill="#144d29"/>
+        <circle cx="42" cy="160" r="12" fill="#f3d982"/><circle cx="46" cy="160" r="9" fill="#144d29"/>
+        <circle cx="255" cy="160" r="12" fill="#f3d982"/><circle cx="259" cy="160" r="9" fill="#144d29"/>
+      </svg>`
+  },
+  {
+    id: 'beylik-early',
+    title: 'Early Frontier Beylik Standard',
+    ottomanName: 'Osman Gazi Sancağı',
+    era: '1299 – 1453',
+    description: 'The white and crimson war pennants (Ak Sancak) granted by the Seljuk Sultanate to Osman I as a symbol of sovereignty over the Bithynian frontier marches.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#5e0913"/>
+        <polygon points="35,30 265,100 35,170" fill="#f5ede0" stroke="#d4af37" stroke-width="3"/>
+        <circle cx="110" cy="100" r="24" fill="#8f0d1b"/>
+        <circle cx="117" cy="100" r="19" fill="#f5ede0"/>
+      </svg>`
+  },
+  {
+    id: 'caliphate-standard',
+    title: 'Imperial Caliphate Standard',
+    ottomanName: 'Hilafet Sancağı',
+    era: '1517 – 1924',
+    description: 'Emerald green banner bordered in gold embroidery, reserved for the Sultan in his capacity as Caliph and Protector of the Two Holy Sanctuaries of Mecca and Medina.',
+    svg: `
+      <svg viewBox="0 0 300 200" class="w-full h-44 rounded-lg shadow-lg border border-imperial-gold/40">
+        <rect width="300" height="200" fill="#0f3d22"/>
+        <rect x="14" y="14" width="272" height="172" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6 3"/>
+        <circle cx="150" cy="100" r="52" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="143" cy="100" r="28" fill="#f3d982"/>
+        <circle cx="151" cy="100" r="22" fill="#0f3d22"/>
+        <polygon points="175,88 178,97 187,97 180,102 182,111 175,106 168,111 170,102 163,97 172,97" fill="#f3d982"/>
+      </svg>`
+  }
+];
+
+// ============================================================================
+// RENDER FUNCTIONS & INTERACTIVE LOGIC
+// ============================================================================
+
+function startReading() {
+  const target = document.getElementById('eras-section');
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// 1. Render Selected Territory Dossier on Hero Map
+function selectRegion(regionKey) {
+  const region = REGIONS_DATA[regionKey];
+  if (!region) return;
+
+  // Update SVG active path highlight
+  document.querySelectorAll('.territory-path').forEach(el => el.classList.remove('active-region'));
+  const activeSvg = document.getElementById('region-' + regionKey);
+  if (activeSvg) activeSvg.classList.add('active-region');
+
+  // Update quick selector pills
+  document.querySelectorAll('.region-pill').forEach(btn => {
+    if (btn.dataset.regionBtn === regionKey) {
+      btn.classList.add('tab-active');
+    } else {
+      btn.classList.remove('tab-active');
+    }
+  });
+
+  // Mini SVG Flag for the Region
+  const miniFlagSvg = region.flagType === 'triple-crescent'
+    ? `<svg viewBox="0 0 90 56" class="w-20 h-12 rounded border border-imperial-gold/60 shrink-0"><rect width="90" height="56" fill="#8f0d1b"/><circle cx="35" cy="19" r="7" fill="#f3d982"/><circle cx="37" cy="19" r="5.5" fill="#8f0d1b"/><circle cx="35" cy="37" r="7" fill="#f3d982"/><circle cx="37" cy="37" r="5.5" fill="#8f0d1b"/><circle cx="55" cy="28" r="8" fill="#f3d982"/><circle cx="57" cy="28" r="6" fill="#8f0d1b"/></svg>`
+    : region.flagType === 'naval-barbarossa'
+    ? `<svg viewBox="0 0 90 56" class="w-20 h-12 rounded border border-imperial-gold/60 shrink-0"><rect width="90" height="56" fill="#144d29"/><line x1="20" y1="28" x2="68" y2="28" stroke="#fff" stroke-width="3"/><circle cx="15" cy="14" r="4" fill="#f3d982"/><circle cx="75" cy="14" r="4" fill="#f3d982"/></svg>`
+    : region.flagType === 'green-caliphate'
+    ? `<svg viewBox="0 0 90 56" class="w-20 h-12 rounded border border-imperial-gold/60 shrink-0"><rect width="90" height="56" fill="#0f3d22"/><circle cx="42" cy="28" r="11" fill="#f3d982"/><circle cx="45" cy="28" r="9" fill="#0f3d22"/></svg>`
+    : `<svg viewBox="0 0 90 56" class="w-20 h-12 rounded border border-imperial-gold/60 shrink-0"><rect width="90" height="56" fill="#a81020"/><circle cx="36" cy="28" r="13" fill="#fff"/><circle cx="40" cy="28" r="10" fill="#a81020"/><polygon points="55,22 57,26 62,26 58,29 59,34 55,31 51,34 52,29 48,26 53,26" fill="#fff"/></svg>`;
+
+  const dossierEl = document.getElementById('region-dossier');
+  dossierEl.innerHTML = `
+    <div class="fade-in-up">
+      <div class="flex items-start justify-between gap-3 border-b border-imperial-gold/25 pb-4">
+        <div>
+          <span class="text-[11px] font-serifTitle uppercase tracking-[0.22em] text-imperial-gold">${region.ottomanTitle}</span>
+          <h3 class="font-serifTitle text-2xl font-bold text-imperial-goldLight mt-1">${region.name}</h3>
+        </div>
+        ${miniFlagSvg}
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 my-4 text-xs">
+        <div class="p-2.5 rounded-lg bg-[#140406] border border-imperial-gold/20">
+          <span class="text-imperial-parchment/60 block">Imperial Era</span>
+          <strong class="font-serifTitle text-imperial-goldLight text-sm">${region.period}</strong>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#140406] border border-imperial-gold/20">
+          <span class="text-imperial-parchment/60 block">Provincial Center</span>
+          <strong class="font-serifTitle text-imperial-goldLight text-sm">${region.capital}</strong>
+        </div>
+      </div>
+
+      <p class="text-sm text-imperial-parchment/90 leading-relaxed mb-4">
+        ${region.summary}
+      </p>
+
+      <div>
+        <h4 class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold mb-2">Key Historical Highlights</h4>
+        <ul class="space-y-2 text-xs text-imperial-parchment/85">
+          ${region.highlights.map(h => `
+            <li class="flex items-start gap-2">
+              <span class="text-imperial-gold mt-0.5">&#9670;</span>
+              <span>${h}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-6 pt-4 border-t border-imperial-gold/25 flex items-center justify-between">
+      <span class="text-[11px] text-imperial-parchment/60 font-serifTitle">Province Archive Active</span>
+      <button onclick="startReading()" class="text-xs font-serifTitle uppercase tracking-wider text-imperial-goldLight hover:underline cursor-pointer">
+        Explore Chronology &rarr;
+      </button>
+    </div>
+  `;
+}
+
+// 2. Render Chronological Eras Tabs & Active Panel
+function getEraIllustrationSVG(scene) {
+  if (scene === 'constantinople') {
+    return `
+      <svg viewBox="0 0 420 210" class="w-full h-48 rounded-xl border border-imperial-gold/40 bg-[#140407]">
+        <defs><linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#690b16"/><stop offset="100%" stop-color="#190508"/></linearGradient></defs>
+        <rect width="420" height="210" fill="url(#sky1)"/>
+        <!-- Theodosian Walls & Imperial Silhouette -->
+        <path d="M 0,165 L 420,165 L 420,210 L 0,210 Z" fill="#0d0304"/>
+        <path d="M 140,165 C 140,105 280,105 280,165 Z" fill="#2c080d" stroke="#d4af37" stroke-width="1.5"/>
+        <rect x="115" y="65" width="7" height="100" fill="#d4af37"/>
+        <polygon points="118.5,48 113,65 124,65" fill="#f3d982"/>
+        <rect x="298" y="65" width="7" height="100" fill="#d4af37"/>
+        <polygon points="301.5,48 296,65 307,65" fill="#f3d982"/>
+        <!-- Crescent Moon -->
+        <circle cx="345" cy="45" r="16" fill="#f3d982"/>
+        <circle cx="351" cy="42" r="13" fill="#5e0913"/>
+        <text x="20" y="34" fill="#f7e49c" font-family="Cinzel, serif" font-size="12" font-weight="bold">KOSTANTİNİYYE &bull; 1453</text>
+      </svg>`;
+  } else if (scene === 'suleymaniye') {
+    return `
+      <svg viewBox="0 0 420 210" class="w-full h-48 rounded-xl border border-imperial-gold/40 bg-[#140407]">
+        <rect width="420" height="210" fill="#4f0710"/>
+        <path d="M 0,170 L 420,170 L 420,210 L 0,210 Z" fill="#120406"/>
+        <!-- Mimar Sinan Cascading Domes -->
+        <path d="M 135,170 C 135,92 285,92 285,170 Z" fill="#8c101f" stroke="#f3d982" stroke-width="1.5"/>
+        <path d="M 95,170 C 95,125 160,125 160,170 Z" fill="#6e0b17" stroke="#d4af37" stroke-width="1.2"/>
+        <path d="M 260,170 C 260,125 325,125 325,170 Z" fill="#6e0b17" stroke="#d4af37" stroke-width="1.2"/>
+        <!-- Four Imperial Minarets -->
+        <rect x="85" y="55" width="6" height="115" fill="#f3d982"/>
+        <rect x="329" y="55" width="6" height="115" fill="#f3d982"/>
+        <rect x="122" y="72" width="5" height="98" fill="#d4af37"/>
+        <rect x="293" y="72" width="5" height="98" fill="#d4af37"/>
+        <text x="20" y="34" fill="#f7e49c" font-family="Cinzel, serif" font-size="12" font-weight="bold">SÜLEYMANİYE &amp; MİMAR SİNAN</text>
+      </svg>`;
+  } else if (scene === 'harem') {
+    return `
+      <svg viewBox="0 0 420 210" class="w-full h-48 rounded-xl border border-imperial-gold/40 bg-[#140407]">
+        <rect width="420" height="210" fill="#590812"/>
+        <!-- Ottoman Pointed Arches & Tuğra Medallion -->
+        <path d="M 40,210 L 40,95 Q 110,35 180,95 L 180,210" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <path d="M 240,210 L 240,95 Q 310,35 380,95 L 380,210" fill="none" stroke="#d4af37" stroke-width="2"/>
+        <circle cx="210" cy="105" r="46" fill="#29050a" stroke="#f3d982" stroke-width="2"/>
+        <text x="210" y="112" text-anchor="middle" fill="#f7e49c" font-family="Cinzel Decorative, serif" font-size="22">H &bull; K</text>
+        <text x="20" y="34" fill="#f7e49c" font-family="Cinzel, serif" font-size="12" font-weight="bold">KADINLAR SALTANATI &bull; HAREM</text>
+      </svg>`;
+  } else if (scene === 'tulip') {
+    return `
+      <svg viewBox="0 0 420 210" class="w-full h-48 rounded-xl border border-imperial-gold/40 bg-[#140407]">
+        <rect width="420" height="210" fill="#4a060e"/>
+        <!-- Stylized Ottoman Tulips (Lale) -->
+        <g transform="translate(145,115)">
+          <path d="M 0,60 L 0,0" stroke="#d4af37" stroke-width="3"/>
+          <path d="M -18,0 C -18,-35 0,-42 0,-42 C 0,-42 18,-35 18,0 C 18,16 -18,16 -18,0 Z" fill="#c4162b" stroke="#f3d982" stroke-width="1.5"/>
+        </g>
+        <g transform="translate(210,100)">
+          <path d="M 0,75 L 0,0" stroke="#d4af37" stroke-width="3.5"/>
+          <path d="M -22,0 C -22,-42 0,-52 0,-52 C 0,-52 22,-42 22,0 C 22,20 -22,20 -22,0 Z" fill="#e01b32" stroke="#f3d982" stroke-width="1.8"/>
+        </g>
+        <g transform="translate(275,115)">
+          <path d="M 0,60 L 0,0" stroke="#d4af37" stroke-width="3"/>
+          <path d="M -18,0 C -18,-35 0,-42 0,-42 C 0,-42 18,-35 18,0 C 18,16 -18,16 -18,0 Z" fill="#c4162b" stroke="#f3d982" stroke-width="1.5"/>
+        </g>
+        <text x="20" y="34" fill="#f7e49c" font-family="Cinzel, serif" font-size="12" font-weight="bold">LALE DEVRİ &bull; 1718–1730</text>
+      </svg>`;
+  } else {
+    return `
+      <svg viewBox="0 0 420 210" class="w-full h-48 rounded-xl border border-imperial-gold/40 bg-[#140407]">
+        <rect width="420" height="210" fill="#42050c"/>
+        <!-- Clock Tower & Dolmabahçe Colonnade -->
+        <rect x="60" y="115" width="300" height="65" fill="#260509" stroke="#d4af37" stroke-width="1.5"/>
+        <rect x="192" y="55" width="36" height="125" fill="#690a16" stroke="#f3d982" stroke-width="1.5"/>
+        <circle cx="210" cy="85" r="11" fill="#f5ede0" stroke="#d4af37" stroke-width="2"/>
+        <text x="20" y="34" fill="#f7e49c" font-family="Cinzel, serif" font-size="12" font-weight="bold">TANZİMAT &amp; CONSTITUTIONAL ERA</text>
+      </svg>`;
+  }
+}
+
+function renderEraTabs(activeEraId) {
+  const tabsEl = document.getElementById('era-tabs');
+  tabsEl.innerHTML = ERAS_DATA.map(era => {
+    const isActive = era.id === activeEraId;
+    return `
+      <button onclick="selectEra('${era.id}')" class="text-left p-4 rounded-xl border transition-all cursor-pointer ${isActive ? 'tab-active' : 'bg-[#22070b] border-imperial-gold/30 hover:border-imperial-gold/70'}">
+        <div class="flex items-center justify-between">
+          <span class="font-display text-lg font-bold text-imperial-goldLight">ERA ${era.numeral}</span>
+          <span class="text-[11px] font-serifTitle px-2 py-0.5 rounded bg-black/35 text-imperial-gold">${era.years}</span>
+        </div>
+        <div class="font-serifTitle font-bold text-sm mt-1.5 text-imperial-parchment leading-snug">${era.title}</div>
+      </button>
+    `;
+  }).join('');
+}
+
+function selectEra(eraId) {
+  const era = ERAS_DATA.find(e => e.id === eraId) || ERAS_DATA[0];
+  renderEraTabs(era.id);
+
+  const panel = document.getElementById('era-content-panel');
+  panel.innerHTML = `
+    <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left Column: Overview, Visual Card & Sultans -->
+      <div class="lg:col-span-5 space-y-5">
+        ${getEraIllustrationSVG(era.visualScene)}
+
+        <div>
+          <span class="text-xs font-serifTitle uppercase tracking-[0.22em] text-imperial-gold">${era.years}</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-imperial-goldLight mt-1">${era.title}</h3>
+          <p class="text-xs font-serifTitle text-imperial-parchment/75 mt-1">${era.subtitle}</p>
+        </div>
+
+        <p class="text-sm text-imperial-parchment/90 leading-relaxed">
+          ${era.overview}
+        </p>
+
+        <div class="p-4 rounded-xl bg-[#120406] border border-imperial-gold/25">
+          <h4 class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold mb-2">Reigning Sultans of the Era</h4>
+          <div class="flex flex-wrap gap-2">
+            ${era.keySultans.map(s => `<span class="px-2.5 py-1 rounded-md text-xs bg-imperial-crimson/55 border border-imperial-gold/35 text-imperial-parchment">${s}</span>`).join('')}
+          </div>
+        </div>
+
+        ${era.id === 'women' ? `
+          <a href="#women-section" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg crimson-banner-bg border border-imperial-gold text-xs font-serifTitle uppercase tracking-wider text-imperial-goldLight hover:scale-[1.02] transition">
+            <span>Inspect Individual Royal Women Below</span>
+            <span>&darr;</span>
+          </a>
+        ` : ''}
+      </div>
+
+      <!-- Right Column: Interactive Milestone Cards -->
+      <div class="lg:col-span-7">
+        <div class="flex items-center justify-between mb-4">
+          <h4 class="font-serifTitle font-bold text-base uppercase tracking-wider text-imperial-goldLight">Defining Events &amp; Imperial Milestones</h4>
+          <span class="text-xs text-imperial-parchment/60">Click any event for full record</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${era.milestones.map((m, idx) => `
+            <div onclick="openMilestoneModal('${era.id}', ${idx})" class="ottoman-card rounded-xl p-5 cursor-pointer flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded text-xs font-serifTitle font-bold bg-imperial-crimson border border-imperial-gold/50 text-imperial-goldLight">${m.year}</span>
+                  <span class="text-xs text-imperial-gold/80 font-serifTitle">Archive #${idx + 1}</span>
+                </div>
+                <h5 class="font-serifTitle font-bold text-base text-imperial-parchment mt-2">${m.title}</h5>
+                <p class="text-xs text-imperial-parchment/80 mt-2 leading-relaxed">${m.detail}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-imperial-gold/20 text-[11px] font-serifTitle text-imperial-goldLight flex items-center justify-between">
+                <span>Read Archival Entry</span>
+                <span>&rarr;</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// 3. Render Sultanate of Women Cards & Spotlight
+function renderWomenSection(activeWomanId) {
+  const grid = document.getElementById('women-grid');
+  grid.innerHTML = WOMEN_DATA.map(w => {
+    const isActive = w.id === activeWomanId;
+    return `
+      <button onclick="selectWoman('${w.id}')" class="text-left rounded-xl p-4 border transition-all cursor-pointer flex flex-col justify-between ${isActive ? 'tab-active scale-[1.02]' : 'ottoman-card'}">
+        <div>
+       <img src="${w.image}" alt="${w.name}" style="width:100%; height:220px; object-fit:cover; border-radius:10px; margin-bottom:10px;">
+          </div>
+          <div class="text-[11px] font-serifTitle text-imperial-gold">${w.years}</div>
+          <h3 class="font-serifTitle font-bold text-base text-imperial-parchment mt-0.5">${w.name}</h3>
+          <p class="text-xs text-imperial-parchment/75 mt-1">${w.rank}</p>
+        </div>
+        <div class="mt-3 pt-2 border-t border-imperial-gold/20 text-[11px] font-serifTitle text-imperial-goldLight">
+          Open Dossier &rarr;
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  const woman = WOMEN_DATA.find(w => w.id === activeWomanId) || WOMEN_DATA[0];
+  const spotlight = document.getElementById('woman-spotlight');
+  spotlight.innerHTML = `
+    <div class="fade-in-up grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Imperial Portrait Medallion & Royal Seal (4 Columns) -->
+      <div class="lg:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-gradient-to-b from-[#3d0811] to-[#170407] border border-imperial-gold/40">
+        <!-- Custom Handcrafted Ottoman Royal Portrait Medallion SVG -->
+        <svg viewBox="0 0 180 180" class="w-36 h-36 mb-4 drop-shadow-xl">
+        <img src="${woman.image}" alt="${woman.name}" style="width:100%; max-width:220px; height:240px; object-fit:cover; border-radius:12px; margin:0 auto 14px auto; display:block; border:2px solid #d4af37;">
+        </svg>
+
+        <span class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold">${woman.rank}</span>
+        <h3 class="font-display text-2xl font-bold text-imperial-goldLight mt-1">${woman.name}</h3>
+        <p class="text-xs text-imperial-parchment/80 mt-1">${woman.epithet}</p>
+        <div class="mt-3 px-3 py-1 rounded-full bg-black/40 border border-imperial-gold/30 text-xs text-imperial-goldLight font-serifTitle">
+          ${woman.consortTo}
+        </div>
+      </div>
+
+      <!-- Biographical & Political Dossier (8 Columns) -->
+      <div class="lg:col-span-8 space-y-5">
+        <blockquote class="p-4 rounded-xl bg-imperial-crimson/35 border-l-4 border-imperial-gold italic text-imperial-goldLight text-sm sm:text-base">
+          ${woman.quote}
+        </blockquote>
+
+        <div>
+          <h4 class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold mb-2">Imperial Role &amp; Statecraft</h4>
+          <p class="text-sm sm:text-base text-imperial-parchment/90 leading-relaxed">
+            ${woman.biography}
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-[#1c0609] border border-imperial-gold/25">
+            <h5 class="text-xs font-serifTitle uppercase tracking-wider text-imperial-gold mb-2">Political &amp; Diplomatic Legacy</h5>
+            <ul class="space-y-2 text-xs text-imperial-parchment/85">
+              ${woman.achievements.map(a => `
+                <li class="flex items-start gap-2">
+                  <span class="text-imperial-gold mt-0.5">&#10022;</span>
+                  <span>${a}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#1c0609] border border-imperial-gold/25 flex flex-col justify-between">
+            <div>
+              <h5 class="text-xs font-serifTitle uppercase tracking-wider text-imperial-gold mb-2">Signature Architectural Endowment</h5>
+              <p class="font-serifTitle font-bold text-base text-imperial-goldLight">${woman.monument}</p>
+              <p class="text-xs text-imperial-parchment/75 mt-2">
+                Funded through imperial waqf (pious foundation) revenues to provide mosques, public kitchens, schools, and hospitals for Ottoman subjects.
+              </p>
+            </div>
+            <div class="mt-4 text-[11px] font-serifTitle text-imperial-gold">
+              Lifespan: ${woman.years}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function selectWoman(womanId) {
+  renderWomenSection(womanId);
+}
+
+// 4. Render Imperial Palaces & Interactive Courtyard Map
+function renderPalaces(activePalaceId) {
+  const btnGrid = document.getElementById('palace-buttons');
+  btnGrid.innerHTML = PALACES_DATA.map((p, i) => {
+    const isActive = p.id === activePalaceId;
+    return `
+      <button onclick="selectPalace('${p.id}')" class="text-left px-3 py-2.5 rounded-lg border text-xs font-serifTitle transition cursor-pointer ${isActive ? 'tab-active' : 'bg-[#24070c] border-imperial-gold/30 hover:border-imperial-gold'}">
+        <span class="text-imperial-gold font-bold mr-1">${i + 1}.</span> ${p.name} <img src="${p.image}" alt="${p.name}" style="width:100%; height:210px; object-fit:cover; border-radius:12px; margin-bottom:12px; border:1px solid rgba(212,175,55,0.4);">
+      </button>
+    `;
+  }).join('');
+
+  const palace = PALACES_DATA.find(p => p.id === activePalaceId) || PALACES_DATA[0];
+  const detailEl = document.getElementById('palace-detail-panel');
+
+  detailEl.innerHTML = `
+    <div class="fade-in-up space-y-6">
+      <!-- Palace Architectural Header Banner -->
+      <div class="rounded-xl p-5 crimson-banner-bg border border-imperial-gold/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-[11px] font-serifTitle uppercase tracking-[0.22em] text-imperial-goldLight">${palace.ottomanName}</span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-1">${palace.name}</h3>
+          <p class="text-xs text-imperial-parchment/85 mt-1">${palace.location} &bull; ${palace.years}</p>
+        </div>
+        <div class="px-3.5 py-2 rounded-lg bg-black/35 border border-imperial-gold/40 text-xs">
+          <span class="text-imperial-gold block font-serifTitle">Architects / Patron</span>
+          <strong class="text-imperial-parchment">${palace.architect}</strong>
+        </div>
+      </div>
+
+      <p class="text-sm sm:text-base text-imperial-parchment/90 leading-relaxed">
+        ${palace.description}
+      </p>
+
+      <!-- Interactive Courtyard / Wing Blueprint Cards -->
+      <div>
+        <h4 class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold mb-3">Interactive Palace Wing &amp; Courtyard Blueprint</h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${palace.courtyards.map((c, idx) => `
+            <div class="p-4 rounded-xl bg-[#120406] border border-imperial-gold/30 hover:border-imperial-gold transition">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="w-5 h-5 rounded-full bg-imperial-crimson border border-imperial-gold text-[10px] font-serifTitle flex items-center justify-center text-imperial-goldLight font-bold">${idx + 1}</span>
+                <h5 class="font-serifTitle font-bold text-sm text-imperial-goldLight">${c.name}</h5>
+              </div>
+              <p class="text-xs text-imperial-parchment/80 leading-relaxed">${c.info}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <!-- Architectural Highlights -->
+      <div class="pt-4 border-t border-imperial-gold/25">
+        <h4 class="text-xs font-serifTitle uppercase tracking-widest text-imperial-gold mb-2.5">Architectural &amp; Historical Highlights</h4>
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-imperial-parchment/85">
+          ${palace.features.map(f => `
+            <li class="flex items-start gap-2">
+              <span class="text-imperial-gold mt-0.5">&#9733;</span>
+              <span>${f}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+  `;
+}
+
+function selectPalace(palaceId) {
+  renderPalaces(palaceId);
+}
+
+// 5. Render Imperial Flags & Standards Gallery
+function renderFlags() {
+  const grid = document.getElementById('flags-grid');
+  grid.innerHTML = FLAGS_DATA.map(flag => `
+    <div class="ottoman-card rounded-2xl p-5 flex flex-col justify-between">
+      <div>
+        <div class="mb-4">${flag.svg}</div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-[11px] font-serifTitle uppercase tracking-wider text-imperial-gold">${flag.ottomanName}</span>
+          <span class="text-[11px] px-2 py-0.5 rounded bg-imperial-crimson/60 border border-imperial-gold/30 text-imperial-goldLight">${flag.era}</span>
+        </div>
+        <h3 class="font-serifTitle font-bold text-lg text-imperial-parchment mt-1.5">${flag.title}</h3>
+        <p class="text-xs text-imperial-parchment/80 mt-2 leading-relaxed">${flag.description}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+// Modal Logic for Milestone Deep-Dives
+function openMilestoneModal(eraId, idx) {
+  const era = ERAS_DATA.find(e => e.id === eraId);
+  if (!era) return;
+  const m = era.milestones[idx];
+  const modalBody = document.getElementById('modal-body');
+
+  modalBody.innerHTML = `
+    <span class="text-xs font-serifTitle uppercase tracking-[0.25em] text-imperial-gold">${era.title} (${era.years})</span>
+    <div class="mt-2 inline-block px-3 py-1 rounded bg-imperial-crimson border border-imperial-gold/50 text-xs font-serifTitle font-bold text-imperial-goldLight">
+      Year ${m.year}
+    </div>
+    <h3 class="font-display text-2xl sm:text-3xl font-bold text-imperial-goldLight mt-3">${m.title}</h3>
+    <p class="mt-4 text-sm sm:text-base text-imperial-parchment/90 leading-relaxed">
+      ${m.detail}
+    </p>
+    <div class="mt-6 p-4 rounded-xl bg-[#120406] border border-imperial-gold/30 text-xs text-imperial-parchment/80">
+      <strong class="text-imperial-gold font-serifTitle block mb-1">Imperial Context:</strong>
+      During this chapter of Ottoman statecraft, the Sublime Porte coordinated provincial governors (Beylerbeyis), Janissary regiments, and naval admirals across ${era.subtitle.toLowerCase()}.
+    </div>
+  `;
+
+  const modal = document.getElementById('archive-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
+
+function closeModal() {
+  const modal = document.getElementById('archive-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('flex');
+}
+
+function closeModalOnBackdrop(e) {
+  if (e.target.id === 'archive-modal') {
+    closeModal();
+  }
+}
+
+// Initialize Everything on Load
+document.addEventListener('DOMContentLoaded', () => {
+  selectRegion('balkans');
+  selectEra('rise');
+  renderWomenSection('hurrem');
+  renderPalaces('topkapi');
+  renderFlags();
+});
+</script>
+</body>
+</html>
